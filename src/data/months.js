@@ -13,6 +13,16 @@ Object.keys(modules)
     ;(byFolder[folder] ||= []).push(modules[path])
   })
 
+// Sample photos are used only while a month's folder is empty.
+// Set to false once you've added your own pictures.
+const USE_SAMPLES = true
+const SAMPLE_COUNT = 6
+const samplePhotos = (id) =>
+  Array.from(
+    { length: SAMPLE_COUNT },
+    (_, i) => `https://picsum.photos/seed/myfilm-${id}-${i + 1}/600/600`
+  )
+
 // Start with Oct-Dec. Uncomment more months later (and add a matching folder).
 const NAMES = [
   'October',
@@ -27,8 +37,9 @@ export const MONTHS = NAMES.map((name, i) => {
   return {
     id,
     name,
+    short: name.slice(0, 3).toUpperCase(),
     number: String(i + 1).padStart(2, '0'),
-    photos: byFolder[id] || [],
+    photos: byFolder[id] || (USE_SAMPLES ? samplePhotos(id) : []),
   }
 })
 

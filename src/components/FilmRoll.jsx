@@ -6,10 +6,9 @@ export default function FilmRoll({ month, active, onClick }) {
       type="button"
       className={`roll ${active ? 'is-active' : ''}`}
       onClick={onClick}
-      aria-label={`Open ${month.name}, month ${month.number}`}
+      aria-label={`Open ${month.name}`}
     >
-      <Canister number={month.number} />
-      <span className="roll-name">{month.name}</span>
+      <Canister label={month.short} />
     </button>
   )
 }

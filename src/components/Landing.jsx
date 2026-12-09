@@ -45,7 +45,7 @@ export default function Landing({ months, onOpen }) {
       <header className="hero">
         <h1>
           <Ticks />
-          My Film
+          PAO
           <Ticks flip />
         </h1>
         <p className="tagline">A roll for every month</p>

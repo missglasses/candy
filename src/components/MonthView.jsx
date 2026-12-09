@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import useDragScroll from '../hooks/useDragScroll'
+import ReelCanister from './ReelCanister'
 
 export default function MonthView({ month, onBack }) {
   const scrollRef = useRef(null)
@@ -36,15 +37,16 @@ export default function MonthView({ month, onBack }) {
         <h2>Month {month.number}</h2>
         <p className="month-name">{month.name}</p>
         <p className="tagline">
-          Lorem ipsum dolor 
+          Lorem ipsum dolor
           <br />
-         sit amet
+          sit amet
         </p>
         <span className="heart">♥</span>
       </header>
 
       <div className="reel">
-        <div className="spool" aria-hidden="true" />
+        <ReelCanister className="spool" />
+        <span className="doodle-heart" aria-hidden="true">♥</span>
         <div className="reel-scroll" ref={scrollRef}>
           <ul className="strip">
             {frames.map((src, i) => (

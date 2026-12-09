@@ -1,5 +1,5 @@
 // Hand-drawn style film canister. variant: 'yellow' (landing) | 'ink' (preloader)
-export default function Canister({ number, variant = 'yellow', className = '' }) {
+export default function Canister({ label, variant = 'yellow', className = '' }) {
   const body = variant === 'yellow' ? '#E8A83A' : '#F3EEE3'
   return (
     <svg className={className} viewBox="0 0 130 150" aria-hidden="true" focusable="false">
@@ -11,11 +11,10 @@ export default function Canister({ number, variant = 'yellow', className = '' })
       <rect x="8" y="22" width="106" height="16" rx="7" fill="#2A2522" />
       <rect x="8" y="118" width="106" height="16" rx="7" fill="#2A2522" />
       {/* label */}
-      {number ? (
+      {label ? (
         <g>
-          <rect x="28" y="50" width="66" height="54" rx="6" fill="#F3EEE3" stroke="#2A2522" strokeWidth="2" />
-          <text x="61" y="70" textAnchor="middle" className="canister-text small">MONTH</text>
-          <text x="61" y="96" textAnchor="middle" className="canister-text big">{number}</text>
+          <rect x="26" y="52" width="70" height="50" rx="6" fill="#F3EEE3" stroke="#2A2522" strokeWidth="2" />
+          <text x="61" y="87" textAnchor="middle" className="canister-text big">{label}</text>
         </g>
       ) : (
         <g stroke="#2A2522" strokeWidth="2" opacity=".55">
