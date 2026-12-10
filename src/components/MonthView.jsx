@@ -34,18 +34,16 @@ export default function MonthView({ month, onBack }) {
       </button>
 
       <header className="month-head">
-      <h2>{month.name}</h2>
+        <h2>{month.name}</h2>
         <p className="tagline">
-          Lorem ipsum dolor
-          <br />
-          sit amet
+          <span className="tagline-line">Out of all the beautiful things I’ve captured,</span>
+          <span className="tagline-line">you’ll always be my favorite subject.</span>
         </p>
         <span className="heart">♥</span>
       </header>
 
       <div className="reel">
         <img src={canisterImg} alt="" className="spool" draggable="false" />
-        <span className="doodle-heart" aria-hidden="true">♥</span>
         <div className="reel-scroll" ref={scrollRef}>
           <ul className="strip">
             {frames.map((src, i) => (
