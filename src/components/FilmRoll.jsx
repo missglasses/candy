@@ -1,4 +1,4 @@
-import Canister from './Canister'
+import canisterImg from '../assets/canister-month.png'
 
 export default function FilmRoll({ month, active, onClick }) {
   return (
@@ -8,7 +8,10 @@ export default function FilmRoll({ month, active, onClick }) {
       onClick={onClick}
       aria-label={`Open ${month.name}`}
     >
-      <Canister label={month.short} />
+      <span className="roll-can">
+        <img src={canisterImg} alt="" draggable="false" />
+        <span className="roll-label">{month.short}</span>
+      </span>
     </button>
   )
 }

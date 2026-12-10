@@ -8,7 +8,7 @@
   --frame: clamp(92px, min(32vw, calc(100dvh - 470px)), 150px);
   --strip-pad: 34px;                          /* room for the sprocket holes */
   --can-h: calc(var(--frame) + 144px);        /* canister pokes out above/below the strip */
-  --can-w: calc(var(--can-h) * .464);         /* matches its 90x194 viewBox */
+  --can-w: calc(var(--can-h) * .464);         /* PNG width ÷ PNG height */
   --hand: 'Gaegu', 'Patrick Hand', 'Comic Sans MS', cursive;
   --body: 'Patrick Hand', 'Gaegu', 'Comic Sans MS', cursive;
 }
@@ -60,8 +60,28 @@ img { -webkit-user-drag: none; user-select: none; }
   border-bottom-left-radius: 50% 80px; border-bottom-right-radius: 50% 80px;
 }
 .pre-stage { position: relative; width: 190px; height: 210px; }
-.pre-roll { width: 100%; height: 100%; animation: wiggle 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
-.sparkle { position: absolute; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite; }
+.pre-roll {
+  position: absolute; left: 50%; top: 50%;
+  width: 72%; height: 72%;
+  margin: -36% 0 0 -36%;
+  object-fit: contain;
+  animation: wiggle 2.4s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.pre-dashes { position: absolute; left: 10%; bottom: 14%; width: 26px; height: 22px; }
+.sparkle {
+  position: absolute; transform-origin: center;
+  opacity: 0; transform: scale(0);
+  animation: twinkle 2s ease-in-out infinite both;
+}
+
+@keyframes twinkle {
+  0%   { transform: scale(0) rotate(0deg);    opacity: 0; }
+  12%  { transform: scale(1.15) rotate(15deg); opacity: 1; }
+  25%  { transform: scale(1) rotate(20deg);    opacity: 1; }
+  50%  { transform: scale(0) rotate(35deg);    opacity: 0; }
+  100% { transform: scale(0);                  opacity: 0; }
+}
 .pre-dots { display: flex; gap: 16px; }
 .pre-dots span {
   width: 16px; height: 16px; border-radius: 50%;
@@ -70,10 +90,6 @@ img { -webkit-user-drag: none; user-select: none; }
 }
 .pre-dots span.on { background: var(--red); transform: scale(1.15); }
 
-@keyframes twinkle {
-  0%, 100% { transform: scale(.35) rotate(0deg); opacity: .25; }
-  50% { transform: scale(1) rotate(20deg); opacity: 1; }
-}
 @keyframes wiggle {
   0%, 100% { transform: rotate(-3deg); }
   50% { transform: rotate(3deg); }
@@ -108,9 +124,6 @@ img { -webkit-user-drag: none; user-select: none; }
 .roll { display: flex; flex-direction: column; align-items: center; transform: scale(.82); opacity: .75; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
 .roll.is-active { transform: scale(1.05); opacity: 1; }
 .roll:hover { transform: scale(1.1) rotate(-2deg); }
-.roll svg { width: 100%; max-width: 150px; height: auto; overflow: visible; }
-.canister-text { font-family: var(--hand); font-weight: 700; fill: var(--ink); }
-.canister-text.big { font-size: 28px; letter-spacing: .06em; }
 
 .dots { display: flex; justify-content: center; gap: 12px; padding-top: 6px; }
 .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); opacity: .55; transition: all .25s; }
@@ -163,10 +176,12 @@ img { -webkit-user-drag: none; user-select: none; }
 .frame img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .blank { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; font-family: var(--hand); font-size: 1.1rem; color: #f3eee3aa; background: repeating-linear-gradient(45deg, #3a332f 0 10px, #433b36 10px 20px); }
 
-/* upright yellow canister the strip pulls out of */
+/* canister the strip pulls out of */
 .spool {
-  position: absolute; z-index: 2; left: 10px; top: 50%; transform: translateY(-51%);
+  position: absolute; z-index: 2; left: 10px; top: 50%;
+  transform: translateY(-51%) scale(1.8); 
   height: var(--can-h); width: var(--can-w);
+  object-fit: contain;
   filter: drop-shadow(5px 3px 0 rgba(42, 37, 34, .18));
   pointer-events: none;
 }
@@ -190,8 +205,22 @@ img { -webkit-user-drag: none; user-select: none; }
   .app { width: min(100%, 980px); }
   .tracks { padding-inline: calc(50% - 120px); }
   .slot { flex: 0 0 240px; }
-  .roll svg { max-width: 190px; }
   .strip { gap: 16px; }
+}
+
+/* roll */
+.roll-can { position: relative; display: block; width: 100%; max-width: 160px; }
+.roll-can img { width: 100%; height: auto; display: block; filter: drop-shadow(4px 5px 0 rgba(42, 37, 34, .15)); }
+.roll-label {
+  position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);
+  padding: 4px 12px;
+  background: var(--cream); border: 2.5px solid var(--ink); border-radius: 8px;
+  font-family: var(--hand); font-weight: 700; font-size: 1.5rem; letter-spacing: .06em;
+  line-height: 1.1;
+}
+@media (min-width: 900px) {
+  .roll-can { max-width: 200px; }
+  .roll-label { font-size: 1.9rem; }
 }
 
 /* ───────── Short screens (laptops, zoomed browsers, landscape phones) ───────── */
@@ -217,4 +246,10 @@ img { -webkit-user-drag: none; user-select: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* keep the loading animation playing even when the computer has animations turned off */
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+  .pre-roll { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
 }

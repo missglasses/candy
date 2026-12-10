@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import Canister from './Canister'
+import filmImg from '../assets/preloader-film.png'
 
 const MIN_MS = 2600 // always show the animation at least this long
+
+// Sparkles are drawn in code, separate from the film picture,
+// so they can twinkle on their own while the film wiggles.
 const SPARKS = [
-  { top: '4%', left: '6%', size: 44, delay: 0 },
-  { top: '18%', right: '2%', size: 26, delay: 0.5 },
-  { bottom: '8%', right: '8%', size: 52, delay: 0.9 },
-  { bottom: '30%', left: '0%', size: 16, delay: 0.3 },
-  { top: '-2%', right: '30%', size: 18, delay: 1.2 },
+  { top: '6%', left: '2%', size: 46, delay: 0 },
+  { top: '26%', right: '4%', size: 26, delay: 0.4 },
+  { bottom: '4%', right: '10%', size: 48, delay: 0.8 },
+  { top: '42%', left: '4%', size: 12, delay: 1.2 },
 ]
 
 function Sparkle({ size, delay, ...pos }) {
@@ -19,6 +21,19 @@ function Sparkle({ size, delay, ...pos }) {
       aria-hidden="true"
     >
       <path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#D4503F" />
+    </svg>
+  )
+}
+
+// little red "motion" dashes at the bottom left
+function Dashes() {
+  return (
+    <svg className="pre-dashes" viewBox="0 0 30 26" aria-hidden="true">
+      <g stroke="#D4503F" strokeWidth="2.6" strokeLinecap="round">
+        <line x1="3" y1="4" x2="13" y2="6" />
+        <line x1="6" y1="12" x2="15" y2="16" />
+        <line x1="12" y1="20" x2="18" y2="25" />
+      </g>
     </svg>
   )
 }
@@ -78,10 +93,11 @@ export default function Preloader({ urls = [] }) {
   return (
     <div className={`preloader ${leaving ? 'leaving' : ''}`} role="status" aria-label="Loading">
       <div className="pre-stage">
+        <img src={filmImg} alt="" className="pre-roll" draggable="false" />
         {SPARKS.map((s, i) => (
           <Sparkle key={i} {...s} />
         ))}
-        <Canister variant="ink" className="pre-roll" />
+        <Dashes />
       </div>
       <div className="pre-dots" aria-hidden="true">
         {[0, 1, 2].map((i) => (
