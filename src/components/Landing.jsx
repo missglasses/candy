@@ -2,6 +2,11 @@ import { useRef, useState } from 'react'
 import FilmRoll from './FilmRoll'
 import useDragScroll from '../hooks/useDragScroll'
 
+// little video-game style key icon (L / R)
+function KeyCap({ children }) {
+  return <span className="keycap" aria-hidden="true">{children}</span>
+}
+
 function Ticks({ flip }) {
   return (
     <svg className={`ticks ${flip ? 'flip' : ''}`} viewBox="0 0 28 30" aria-hidden="true">
@@ -63,6 +68,16 @@ export default function Landing({ months, onOpen }) {
           </div>
         ))}
       </div>
+
+      {/* how-to hint: phones see swipe/tap, computers see drag/click */}
+      <p className="hint">
+        <span className="hint-touch">
+          Swipe the roll <span className="keys"><KeyCap>L</KeyCap><KeyCap>R</KeyCap></span> to browse · Tap a roll to view photos
+        </span>
+        <span className="hint-mouse">
+          Drag the roll <span className="keys"><KeyCap>L</KeyCap><KeyCap>R</KeyCap></span> to browse · Click a roll to view photos
+        </span>
+      </p>
 
       <div className="dots" role="tablist" aria-label="Months">
         {months.map((m, i) => (

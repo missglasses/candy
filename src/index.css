@@ -52,7 +52,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .preloader {
   position: fixed; inset: 0; z-index: 100;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
-  background: var(--blush);
+  background: #F2C4BC;
   border-bottom-left-radius: 0; border-bottom-right-radius: 0;
   transition: transform .95s cubic-bezier(.77, 0, .18, 1), border-radius .95s ease;
 }
@@ -108,7 +108,7 @@ img { -webkit-user-drag: none; user-select: none; }
 .ticks { width: 32px; height: 34px; }
 .ticks.flip { transform: scaleX(-1); }
 .hero .tagline {
-  margin-top: 20px;                         
+  margin-top: 20px;
   font-size: clamp(1.05rem, 2.2vw, 1.35rem);
   letter-spacing: .16em; text-transform: uppercase;
 }
@@ -128,9 +128,47 @@ img { -webkit-user-drag: none; user-select: none; }
 .tracks.dragging { scroll-snap-type: none; cursor: grabbing; }
 .slot { flex: 0 0 46%; scroll-snap-align: center; display: flex; justify-content: center; }
 
-.roll { display: flex; flex-direction: column; align-items: center; transform: scale(.82); opacity: .75; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
+.roll { width: 100%; display: flex; flex-direction: column; align-items: center; transform: scale(.82); opacity: .75; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
 .roll.is-active { transform: scale(1.05); opacity: 1; }
 .roll:hover { transform: scale(1.1) rotate(-2deg); }
+
+/* "how to use" hint under the rolls */
+.hint {
+  text-align: center;
+  margin: 0 16px 14px;
+  font-family: var(--hand); font-size: 1.1rem; letter-spacing: .03em;
+  opacity: .8;
+  animation: hint-nudge 2.6s ease-in-out infinite;
+}
+/* phones and tablets see "swipe / tap", computers see "drag / click" */
+.hint-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .hint-touch { display: none; }
+  .hint-mouse { display: inline; }
+}
+@keyframes hint-nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+@media (min-width: 900px) { .hint { font-size: 1.25rem; } }
+
+/* L / R key icons, in the site's ink + cream */
+.keys { display: inline-flex; gap: .3em; margin: 0 .45em; vertical-align: -.38em; }
+.keycap {
+  position: relative;
+  display: inline-grid; place-items: center;
+  width: 1.5em; height: 1.5em;
+  background: var(--ink);
+  border-radius: .36em;
+  color: var(--cream);
+  font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 900; font-size: .8em; line-height: 1;
+  box-shadow: 0 .12em 0 rgba(42, 37, 34, .35);
+}
+.keycap::before {                       /* inner outlined square */
+  content: ""; position: absolute; inset: .17em;
+  border: .09em solid var(--cream); border-radius: .22em;
+}
 
 .dots { display: flex; justify-content: center; gap: 12px; padding-top: 6px; }
 .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); opacity: .55; transition: all .25s; }
@@ -188,19 +226,60 @@ img { -webkit-user-drag: none; user-select: none; }
   border: 3px solid #f3eee3cc; background: #4a423d;
 }
 .frame img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.frame-btn { display: block; width: 100%; height: 100%; padding: 0; cursor: zoom-in; transition: transform .2s, filter .2s; }
+.frame-btn:hover { transform: scale(1.04); filter: brightness(1.06); }
+
+/* ───────── Photo pop-up (lightbox) ───────── */
+.lightbox {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  padding: 40px 28px;
+  background: rgba(42, 37, 34, .82);
+  backdrop-filter: blur(4px);
+  animation: lb-fade .25s ease;
+}
+.lb-photo {
+  position: relative;              /* the X sits on this frame's corner */
+  margin: 0;
+  padding: 10px;
+  background: var(--cream);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--ink), 8px 10px 0 rgba(0, 0, 0, .25);
+  animation: lb-pop .3s cubic-bezier(.3, 1.4, .5, 1);
+}
+.lb-photo img {
+  display: block;
+  max-width: min(84vw, 900px); max-height: calc(100dvh - 120px);
+  width: auto; height: auto;
+  border-radius: 6px;
+}
+.lb-close {
+  position: absolute; top: -18px; right: -18px;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 3px solid var(--ink); background: var(--cream);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s, background .2s;
+}
+.lb-close:hover { background: var(--yellow); }
+.lb-close:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.lb-close svg { width: 20px; height: 20px; }
+@keyframes lb-fade { from { opacity: 0; } }
+@keyframes lb-pop { from { transform: scale(.85); opacity: 0; } }
 .blank { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; font-family: var(--hand); font-size: 1.1rem; color: #f3eee3aa; background: repeating-linear-gradient(45deg, #3a332f 0 10px, #433b36 10px 20px); }
 
 /* canister the strip pulls out of */
 .spool {
   position: absolute; z-index: 2; left: 10px; top: 50%;
-  transform: translateY(-51%) scale(1.8); 
+  transform: translateY(-51%) scale(1.8);
   height: var(--can-h); width: var(--can-w);
   object-fit: contain;
   filter: drop-shadow(5px 3px 0 rgba(42, 37, 34, .18));
   pointer-events: none;
 }
 
-.arrows { display: flex; justify-content: center; gap: 22px; margin-top: 8px; }
+.month-hint { margin: 0 16px 6px; }
+.arrows { display: flex; justify-content: center; gap: 22px; margin-top: 10px; }
 .arrows button {
   width: 52px; height: 52px; border-radius: 50%;
   border: 3px solid var(--ink); background: var(--cream);
@@ -223,6 +302,19 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* roll */
 .roll-can { position: relative; display: block; width: 100%; max-width: 160px; }
+/* phones: smaller rolls with clear space between them */
+/* phones + small tablets: fixed-size slots so the rolls never get squashed */
+@media (max-width: 899px) {
+  .tracks { padding-inline: 120px; }          /* (440 app − 200 slot) / 2 */
+  .slot { flex: 0 0 200px; }
+  .roll-can { max-width: 140px; }
+}
+@media (max-width: 559px) {
+  .tracks { padding-inline: 27vw; }           /* (100vw − 46vw) / 2 keeps a roll centred */
+  .slot { flex: 0 0 46vw; }
+  .roll-can { max-width: min(130px, 34vw); }
+  .roll-label { font-size: 1.2rem; padding: 3px 10px; border-width: 2px; }
+}
 .roll-can img { width: 100%; height: auto; display: block; filter: drop-shadow(4px 5px 0 rgba(42, 37, 34, .15)); }
 .roll-label {
   position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%);
