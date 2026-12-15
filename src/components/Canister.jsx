@@ -10,7 +10,7 @@ export default function Canister({ label, variant = 'yellow', className = '' }) 
       <rect x="12" y="24" width="98" height="108" rx="12" fill={body} stroke="#2A2522" strokeWidth="4" />
       <rect x="8" y="22" width="106" height="16" rx="7" fill="#2A2522" />
       <rect x="8" y="118" width="106" height="16" rx="7" fill="#2A2522" />
-      {/* label */}
+    
       {label ? (
         <g>
           <rect x="26" y="52" width="70" height="50" rx="6" fill="#F3EEE3" stroke="#2A2522" strokeWidth="2" />

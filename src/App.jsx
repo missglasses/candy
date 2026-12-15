@@ -11,7 +11,7 @@ function Credit() {
         <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
       </svg>
       <span>
-        made with <span className="credit-heart">♥</span> by <strong>Cindy Leps</strong>
+        by Caliph & Cindy
       </span>
     </a>
   )

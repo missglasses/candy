@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import useDragScroll from '../hooks/useDragScroll'
 import canisterImg from '../assets/canister-red.png'
 
-// same L / R key icon as the month-picker hint
 function KeyCap({ children }) {
   return <span className="keycap" aria-hidden="true">{children}</span>
 }
@@ -22,8 +21,6 @@ export default function MonthView({ month, onBack }) {
   const [scrollable, setScrollable] = useState(false) // more photos than fit on screen?
 
   const photos = month.photos
-  // The number of frames follows the number of photos in the folder.
-  // Empty folder? Show 3 blank frames so the strip never looks broken.
   const frames = photos.length ? photos : [null, null, null]
 
   const nudge = (dir) => {
@@ -31,8 +28,8 @@ export default function MonthView({ month, onBack }) {
     el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: 'smooth' })
   }
 
-  // Only show arrows + "drag" hint when the photos don't all fit.
-  // (Usually that's more than 3 photos; on a small phone it can be fewer.)
+  //  shows only arrows + "drag" hint when the photos don't all fit.
+  // >3 photos; on a small phone it can be fewer.)
   useEffect(() => {
     const el = scrollRef.current
     const check = () => setScrollable(el.scrollWidth > el.clientWidth + 4)
@@ -69,8 +66,8 @@ export default function MonthView({ month, onBack }) {
       <header className="month-head">
         <h2>{month.name}</h2>
         <p className="tagline">
-          <span className="tagline-line">Out of all the beautiful things I’ve captured,</span>
-          <span className="tagline-line">you’ll always be my favorite subject.</span>
+          <span className="tagline-line">kaw bahala dri,</span>
+          <span className="tagline-line">ug dri</span>
         </p>
         <span className="heart">♥</span>
       </header>
@@ -99,7 +96,6 @@ export default function MonthView({ month, onBack }) {
         </div>
       </div>
 
-      {/* how-to hint: phones see swipe/tap, computers see drag/click */}
       {photos.length > 0 && (
         <p className="hint month-hint">
           {scrollable ? (

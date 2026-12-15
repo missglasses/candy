@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import FilmRoll from './FilmRoll'
 import useDragScroll from '../hooks/useDragScroll'
 
-// little video-game style key icon (L / R)
+// (L / R)button text ni
 function KeyCap({ children }) {
   return <span className="keycap" aria-hidden="true">{children}</span>
 }
@@ -50,7 +50,7 @@ export default function Landing({ months, onOpen }) {
       <header className="hero">
         <h1>
           <Ticks />
-          PAO
+          CaNdy
           <Ticks flip />
         </h1>
         <p className="tagline">A roll for every month</p>
@@ -69,7 +69,7 @@ export default function Landing({ months, onOpen }) {
         ))}
       </div>
 
-      {/* how-to hint: phones see swipe/tap, computers see drag/click */}
+      
       <p className="hint">
         <span className="hint-touch">
           Swipe the roll <span className="keys"><KeyCap>L</KeyCap><KeyCap>R</KeyCap></span> to browse · Tap a roll to view photos
